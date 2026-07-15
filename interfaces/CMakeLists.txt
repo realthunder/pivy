@@ -44,7 +44,7 @@ target_link_libraries(coin PUBLIC Coin::Coin)
 install(TARGETS coin DESTINATION ${PIVY_Python_SITEARCH}/pivy)
 
 cmake_policy(SET CMP0068 NEW)  # Use RUNPATH instead of RPATH, default from CMake 3.9
-set_target_properties(coin PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIGIN")
+set_target_properties(coin PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIGIN;${CMAKE_INSTALL_RPATH}")
 
 if (SoQt_FOUND)
 
