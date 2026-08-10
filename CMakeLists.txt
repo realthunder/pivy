@@ -21,7 +21,9 @@ endif()
 find_package(Python REQUIRED COMPONENTS Interpreter Development)
 
 if (NOT PIVY_Python_SITEARCH)
-    SET(PIVY_Python_SITEARCH ${Python_SITEARCH})
+    # upstream fc622b3b: Python_SITEARCH comes back with backslashes on Windows and
+    # the install(DESTINATION) that consumes it is not path-normalised.
+    file(TO_CMAKE_PATH "${Python_SITEARCH}" PIVY_Python_SITEARCH)
 endif()
 
 if (Python_FOUND)
