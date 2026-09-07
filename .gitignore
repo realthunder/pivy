@@ -13,3 +13,5 @@ CMakeCache.txt
 # pixi environments
 .pixi
 *.egg-info
+build_conda_rwdi/
+build_conda_debug/

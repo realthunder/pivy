@@ -8,11 +8,7 @@
      * by sys.argv[0] == ''. otherwise proceed as usual.
      */
 
-#ifdef PY_2
-    if (!strcmp(PyString_AsString(result), ""))
-#else
     if (!strcmp(PyUnicode_AsUTF8(result), ""))
-#endif
     {
       cc_thread *py_thread = cc_thread_construct(Pivy_PythonInteractiveLoop, NULL);
       SoQt::mainLoop();

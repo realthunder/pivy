@@ -8,10 +8,6 @@
     if (len > 0) {
       $1 = (char **)malloc(len * sizeof(char *));
       for (int i = 0; i < len; i++) {
-#ifdef PY_2
-        PyObject * item = PyObject_Str(PySequence_GetItem($input,i));
-        $1[i] = PyString_AsString(item);
-#else
         PyObject * item = PySequence_GetItem($input,i);
         if (PyBytes_Check(item))
         {
@@ -25,7 +21,6 @@
         {
           $1[i] = PyBytes_AsString(PyUnicode_AsEncodedString(PyObject_Str(item), "utf-8", "Error ~"));
         }
-#endif
         Py_DECREF(item);
       }
     } else { $1 = NULL; }
@@ -67,11 +62,7 @@ def setValues(*args):
   if (result) {
     for (int i = 0; i < *$1; i++){
       PyObject * str = 
-#ifdef PY_2
-        PyString_FromString(result[i].getString());
-#else
         PyUnicode_DecodeUTF8(result[i].getString(), strlen(result[i].getString()), "Error ~");
-#endif
       PyList_SetItem($result, i, str);
     }
   }

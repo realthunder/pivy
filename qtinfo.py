@@ -1,4 +1,4 @@
-import os, sys
+import os
 import subprocess
 from distutils.spawn import find_executable
 
@@ -59,9 +59,7 @@ class QtInfo(object):
         proc.wait()
         if proc.returncode != 0:
             return None
-        if sys.version_info >= (3,):
-            return str(prop, 'ascii').strip()
-        return prop.strip()
+        return str(prop, 'ascii').strip()
 
     def getProperty(self, prop_name):
         if prop_name not in self._dict:

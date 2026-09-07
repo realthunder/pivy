@@ -6,12 +6,6 @@
         size.getValue(WIDTH, HEIGHT);
         short BYTEWIDTH = (WIDTH + 7) / 2;
         const char* coin_marker;
-#ifdef PY_2
-        if (PyString_Check(string))
-        {
-            coin_marker = PyString_AsString(string);
-        }
-#else
         if (PyUnicode_Check(string))
         {
             coin_marker = PyUnicode_AsUTF8(string);            
@@ -20,7 +14,6 @@
         {
             coin_marker = PyBytes_AsString(string);
         }
-#endif
         else
         {
             return;

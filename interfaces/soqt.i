@@ -33,7 +33,6 @@ otherwise it will fall back to regular SWIG structures."
   because the windows python lib does not export PyIOBase_Type.
   Copied from: https://github.com/Kagami/pygraphviz/commit/fe442dc16accb629c3feaf157af75f67ccabbd6e
 */
-#if PY_MAJOR_VERSION >= 3
 static PyObject *PyIOBase_TypeObj = NULL;
 
 static int init_file_emulator(void)
@@ -46,15 +45,12 @@ static int init_file_emulator(void)
         return -1;
     return 0;
 }
-#endif
 %}
 
 %init %{
-#if PY_MAJOR_VERSION >= 3
 if (init_file_emulator() < 0) {
     return NULL;
 }
-#endif
 %}
 
 

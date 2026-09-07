@@ -144,21 +144,14 @@ class pivy_build(build):
     SWIG = ((sys.platform == "win32" and "swig.exe") or "swig")
 
     SWIG_SUPPRESS_WARNINGS = "-w302,306,307,312,314,325,361,362,467,389,503,509,510"
-    SWIG_PARAMS = "-c++ -python -includeall -modern -D__PIVY__ " + \
+    SWIG_PARAMS = "-py3 -c++ -python -includeall -modern -D__PIVY__ " + \
                   "-I. -Ifake_headers -I\"%s\" %s -o %s_wrap.cpp " + \
                   "interfaces" + os.sep + "%s.i"
-    if sys.version_info.major >= 3:
-        SWIG_PARAMS = '-py3 ' + SWIG_PARAMS
-
 
     # TODO: add command line arguments to tell distutils which library should be build
     SOGUI = ['soqt']  # stop supporting soxt, sogtk, and sowin to simplify the setup
     coin_interface = 'coin'
     soqt_interface = 'soqt'
-
-    if sys.version_info.major < 3:
-        coin_interface = 'coin2'
-        soqt_interface = 'soqt2'
 
     MODULES = {
         'coin': ['_coin', 'COIN', 'pivy.', coin_interface],
@@ -270,8 +263,8 @@ class pivy_build(build):
     def check_python_version(self):
         "check the Python version"
         print(blue("Python version...%s" % sys.version.split(" ")[0]))
-        if int(sys.version[0]) < 2:
-            print(red("Pivy only works with Python versions >= 2.0."))
+        if sys.version_info.major < 3:
+            print(red("Pivy only works with Python 3."))
             sys.exit(1)
 
     def check_coin_version(self):
@@ -615,7 +608,7 @@ class pivy_clean(clean):
     pivy_path = 'pivy' + os.sep
     gui_path = 'pivy' + os.sep + 'gui' + os.sep
     REMOVE_FILES = (pivy_path + '__init__.pyc', gui_path + '__init__.pyc',
-                    pivy_path + 'coin_wrap.cpp', pivy_path + 'coin2_wrap.cpp', pivy_path + 'coin.py', pivy_path + 'coin.pyc',
+                    pivy_path + 'coin_wrap.cpp', pivy_path + 'coin.py', pivy_path + 'coin.pyc',
                     pivy_path + 'simvoleon_wrap.cpp', pivy_path + 'simvoleon.py', pivy_path + 'simvoleon.pyc',
                     gui_path + 'soqt_wrap.cpp', gui_path + 'soqt.py', gui_path + 'soqt.pyc',
                     gui_path + 'sogtk_wrap.cpp', gui_path + 'sogtk.py', gui_path + 'sogtk.py',
