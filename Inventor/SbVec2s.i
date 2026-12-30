@@ -51,4 +51,4 @@ convert_SbVec2s_array(PyObject *input, short temp[2])
 
 %apply short *OUTPUT { short &x, short &y };
 
-%ignore SbVec2s::getValue() const;
+%ignore SbVec2s::getValue(void) const;

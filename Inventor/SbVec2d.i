@@ -51,4 +51,4 @@ convert_SbVec2d_array(PyObject *input, double temp[2])
 
 %apply double *OUTPUT { double & x, double & y };
 
-%ignore SbVec2d::getValue() const;
+%ignore SbVec2d::getValue(void) const;
